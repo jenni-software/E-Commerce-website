@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NeoCart X Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#050816;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top left,#00ffff30,transparent 30%),
+    radial-gradient(circle at bottom right,#8f00ff40,transparent 35%),
+    linear-gradient(130deg,#050816,#0f172a,#111827);
+    z-index:-10;
+}
+
+/* NAVBAR */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    position:fixed;
+    width:100%;
+    top:0;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:700;
+    background:linear-gradient(to right,#00ffff,#8f00ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li{
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav ul li:hover{
+    color:cyan;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:120px 8%;
+}
+
+.hero h1{
+    font-size:4.5rem;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    background:linear-gradient(to right,#00ffff,#8f00ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    max-width:700px;
+    line-height:1.8;
+    color:#ccc;
+}
+
+.hero img{
+    width:320px;
+    margin-top:40px;
+    border-radius:30px;
+    box-shadow:0 0 40px #00ffff55;
+    animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* PRODUCTS */
+
+.products{
+    padding:100px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:60px;
+}
+
+.title span{
+    color:cyan;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border-radius:30px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.5s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px #00ffff55;
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.content{
+    padding:25px;
+}
+
+.content h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#00ffcc;
+    margin-bottom:15px;
+    font-size:1.3rem;
+}
+
+.content p{
+    color:#ccc;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.content button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(to right,#00ffff,#8f00ff);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.content button:hover{
+    transform:scale(1.05);
+}
+
+/* ORDER POPUP */
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    width:400px;
+    max-width:90%;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:35px;
+    z-index:9999;
+    transition:0.5s;
+    text-align:center;
+}
+
+.popup.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h2{
+    margin-bottom:20px;
+    color:cyan;
+}
+
+.popup input,
+.popup select{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+.popup option{
+    color:black;
+}
+
+.popup button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(to right,#00ffff,#8f00ff);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+/* SUCCESS POPUP */
+
+.success-box{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    width:450px;
+    max-width:90%;
+    padding:40px;
+    border-radius:35px;
+    text-align:center;
+    background:rgba(10,15,30,0.96);
+    backdrop-filter:blur(20px);
+    z-index:99999;
+    transition:0.5s;
+    box-shadow:0 0 40px #00ffff55;
+}
+
+.success-box.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.success-animation{
+    position:relative;
+    width:130px;
+    height:130px;
+    margin:auto;
+}
+
+.ring{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    border:6px solid cyan;
+    animation:rotateRing 3s linear infinite;
+}
+
+.checkmark{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:linear-gradient(to right,#00ffff,#8f00ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:3rem;
+    color:white;
+    box-shadow:0 0 30px cyan;
+}
+
+.success-box h1{
+    margin-top:25px;
+    font-size:2rem;
+    color:cyan;
+}
+
+.success-box p{
+    margin-top:20px;
+    line-height:2;
+    color:#ddd;
+}
+
+.success-box button{
+    margin-top:25px;
+    padding:14px 30px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(to right,#00ffff,#8f00ff);
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+}
+
+@keyframes rotateRing{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* CART */
+
+.cart{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:linear-gradient(to right,#00ffff,#8f00ff);
+    padding:15px 28px;
+    border-radius:50px;
+    font-weight:600;
+    box-shadow:0 0 25px cyan;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:35px;
+    color:#bbb;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">NeoCart X</div>
+
+    <ul>
+        <li>Home</li>
+        <li>Products</li>
+        <li>Trending</li>
+        <li>Contact</li>
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>
+        Shop The <span>Future</span>
+    </h1>
+
+    <p>
+        Futuristic animated shopping website with premium neon UI and unique success animation.
+    </p>
+
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000">
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products">
+
+    <h2 class="title">
+        Trending <span>Products</span>
+    </h2>
+
+    <div class="grid">
+
+        <!-- PRODUCT 1 -->
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1000">
+
+            <div class="content">
+
+                <h3>Premium Headphones</h3>
+
+                <div class="price">₹2,999</div>
+
+                <p>
+                    Crystal clear sound with futuristic premium design.
+                </p>
+
+                <button onclick="openOrder('Premium Headphones','2999')">
+                    Order Now
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 2 -->
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1000">
+
+            <div class="content">
+
+                <h3>Smart Phone</h3>
+
+                <div class="price">₹24,999</div>
+
+                <p>
+                    AI powered modern smartphone with ultra performance.
+                </p>
+
+                <button onclick="openOrder('Smart Phone','24999')">
+                    Order Now
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 3 -->
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1000">
+
+            <div class="content">
+
+                <h3>Gaming Laptop</h3>
+
+                <div class="price">₹59,999</div>
+
+                <p>
+                    High performance laptop for gamers and creators.
+                </p>
+
+                <button onclick="openOrder('Gaming Laptop','59999')">
+                    Order Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CART -->
+
+<div class="cart">
+    🛒 Orders :
+    <span id="count">0</span>
+</div>
+
+<!-- ORDER POPUP -->
+
+<div class="popup" id="popup">
+
+    <h2>Place Your Order</h2>
+
+    <input type="text" id="customerName" placeholder="Your Name">
+
+    <input type="text" id="address" placeholder="Delivery Address">
+
+    <select id="payment">
+
+        <option>Cash On Delivery</option>
+
+        <option>UPI</option>
+
+        <option>Credit Card</option>
+
+    </select>
+
+    <button onclick="confirmOrder()">
+        Confirm Order
+    </button>
+
+</div>
+
+<!-- SUCCESS POPUP -->
+
+<div class="success-box" id="successBox">
+
+    <div class="success-animation">
+
+        <div class="ring"></div>
+
+        <div class="checkmark">✓</div>
+
+    </div>
+
+    <h1>Order Placed Successfully</h1>
+
+    <p id="successDetails"></p>
+
+    <button onclick="closeSuccess()">
+        Continue Shopping
+    </button>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 NeoCart X Pro • Futuristic Shopping Experience
+</footer>
+
+<script>
+
+let orderCount = 0;
+
+let selectedProduct = "";
+let selectedPrice = "";
+
+function openOrder(product,price){
+
+    document
+    .getElementById("popup")
+    .classList.add("show");
+
+    selectedProduct = product;
+    selectedPrice = price;
+
+}
+
+function confirmOrder(){
+
+    let name =
+    document.getElementById("customerName").value;
+
+    let address =
+    document.getElementById("address").value;
+
+    let payment =
+    document.getElementById("payment").value;
+
+    if(name === "" || address === ""){
+
+        alert("Please fill all details");
+
+        return;
+
+    }
+
+    orderCount++;
+
+    document.getElementById("count").innerText =
+    orderCount;
+
+    document
+    .getElementById("popup")
+    .classList.remove("show");
+
+    document
+    .getElementById("successBox")
+    .classList.add("show");
+
+    document
+    .getElementById("successDetails")
+    .innerHTML =
+
+    "👤 <b>Name :</b> " + name +
+
+    "<br><br>📦 <b>Product :</b> " +
+    selectedProduct +
+
+    "<br><br>💰 <b>Price :</b> ₹" +
+    selectedPrice +
+
+    "<br><br>💳 <b>Payment :</b> " +
+    payment +
+
+    "<br><br>🏠 <b>Address :</b> " +
+    address +
+
+    "<br><br>🚚 Your Order Will Arrive Soon";
+
+}
+
+function closeSuccess(){
+
+    document
+    .getElementById("successBox")
+    .classList.remove("show");
+
+}
+
+/* CURSOR GLOW */
+
+document.addEventListener('mousemove',(e)=>{
+
+    let glow = document.createElement('div');
+
+    glow.style.position = 'fixed';
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+    glow.style.width = '15px';
+    glow.style.height = '15px';
+    glow.style.borderRadius = '50%';
+    glow.style.background = '#00ffff';
+    glow.style.pointerEvents = 'none';
+    glow.style.boxShadow = '0 0 20px #00ffff';
+    glow.style.zIndex = '9999';
+
+    document.body.appendChild(glow);
+
+    setTimeout(()=>{
+
+        glow.remove();
+
+    },300);
+
+});
+
+</script>
+
+</body>
+</html>
